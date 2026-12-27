@@ -1,0 +1,14 @@
+{
+  "name": "artifact-paths",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Preview GitHub Actions artifact paths, version changes and merge conflicts offline.",
+  "license": "MIT",
+  "author": "Cysita",
+  "type": "commonjs",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "demo": "node cli.js",
+    "test": "node --test"
+  }
+}

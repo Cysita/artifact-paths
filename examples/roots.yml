@@ -1,0 +1,12 @@
+steps:
+  - uses: actions/upload-artifact@v7
+    with:
+      name: docs
+      path: |
+        site/pages/*/guide/
+        site/manual.pdf
+        !site/**/*.tmp
+  - uses: actions/download-artifact@v8
+    with:
+      name: docs
+      path: published/

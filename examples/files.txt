@@ -1,0 +1,4 @@
+build/linux/bin/compass
+build/linux/LICENSE
+build/macos/bin/compass
+build/macos/NOTICE

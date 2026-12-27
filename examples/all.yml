@@ -1,0 +1,8 @@
+steps:
+  - uses: actions/upload-artifact@v7
+    with:
+      name: kit-linux
+      path: build/linux
+  - uses: actions/download-artifact@v4.2.1
+    with:
+      path: out

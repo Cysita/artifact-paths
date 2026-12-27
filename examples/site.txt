@@ -1,0 +1,5 @@
+site/pages/en/guide/start.html
+site/pages/en/guide/.draft.html
+site/pages/de/guide/start.html
+site/pages/de/guide/cache.tmp
+site/shared/style.css
