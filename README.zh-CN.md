@@ -1,10 +1,12 @@
 # artifact-paths
 
-[English](README.md) · [版本和规则依据](README.md#which-versions)
+[在线试用](https://cysita.github.io/artifact-paths/) · [下载离线网页](https://github.com/Cysita/artifact-paths/releases/download/v1.0.0/artifact-paths-offline.zip) · [版本和规则依据](README.md#which-versions) · [English](README.md)
 
 在提交 GitHub Actions 工作流前，先用本地清单预演文件最终会下载到哪里。可以对比版本和选择条件，查看目录变化，也能追溯重名文件分别来自哪个上传步骤。
 
-**直接体验**　下载并解压完整仓库，双击 [index.html](index.html)。保留同目录下的 `src` 和 `vendor` 文件夹。也可在项目根目录用 Node.js 18 或更高版本运行 `node cli.js`。两种方式均可离线使用，无需安装依赖。
+**离线网页**　完整解压离线包，双击 `artifact-paths/index.html`。保留同目录下的 `src` 和 `vendor` 文件夹。
+
+**命令行**　[下载并解压源码](https://github.com/Cysita/artifact-paths/archive/refs/tags/v1.0.0.zip)，或克隆仓库。在项目根目录用 Node.js 18 或更高版本运行 `node cli.js`。两种方式均可离线使用，无需安装依赖、登录账号或启动服务器。
 
 ![同一个制品在两个版本中的下载路径对照](docs/preview.png)
 

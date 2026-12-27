@@ -2,9 +2,11 @@
 
 **See where GitHub Actions will put each file before you push.** Compare two download trees, trace a missing file back to its upload, and catch paths that two archives would write at once.
 
-[简体中文](README.zh-CN.md) · [Try the inputs](examples/steps.yml) · [Supported versions](#which-versions)
+[Try it in your browser](https://cysita.github.io/artifact-paths/) · [Download the offline ZIP](https://github.com/Cysita/artifact-paths/releases/download/v1.0.0/artifact-paths-offline.zip) · [Sample inputs](examples/steps.yml) · [Supported versions](#which-versions) · [简体中文](README.zh-CN.md)
 
-**Start offline.** Download or clone the repository, extract it, and open [index.html](index.html) in a browser. Keep the folders together. Or run `node cli.js` with Node.js 18+ from the repository root. Both tools work without an install, token or server.
+**Offline app** — Extract the entire offline ZIP and open `artifact-paths/index.html` in your browser. Keep the `src` and `vendor` folders next to `index.html`.
+
+**CLI** — [Download and extract the source ZIP](https://github.com/Cysita/artifact-paths/archive/refs/tags/v1.0.0.zip) or clone this repository. Run `node cli.js` from the project root with Node.js 18+. Both tools work offline without installing packages, signing in or starting a server.
 
 ![Local preview showing kit-linux disappearing from the download path when a pattern selects one artifact](docs/preview.png)
 
