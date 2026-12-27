@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>artifact-paths · GitHub Actions download preview</title>
+  <link rel="stylesheet" href="src/style.css">
+  <script defer src="vendor/js-yaml.umd.min.js"></script>
+  <script defer src="src/inputs.js"></script>
+  <script defer src="src/preview.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="route" viewBox="0 0 28 28"><path d="M5 7v13m0-6h10q6 0 6-6v-2M15 14q6 0 6 6v2M17 9l4-4 4 4m-8 10 4 4 4-4"/><circle cx="5" cy="5" r="2.5"/><circle cx="5" cy="23" r="2.5"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5L12 2Z M8 11.5l3 3 5-5"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 4v15q6-1 10 1 4-2 10-1V4q-6 0-10 2v14"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M6 2.5h8l5 5v14H6z M14 3v5h5"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2z"/></symbol>
+    <symbol id="open" viewBox="0 0 24 24"><path d="M3 19V6q0-2 2-2h5l3 3h6q2 0 2 2m-18 10 3-8h16l-3 9H3z"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></symbol>
+    <symbol id="box" viewBox="0 0 24 24"><path d="m12 2-9 5v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap nav">
+      <div class="brand"><svg aria-hidden="true"><use href="#route"/></svg>artifact-paths</div>
+      <span class="service">GitHub Actions</span>
+      <span class="privacy"><svg aria-hidden="true"><use href="#shield"/></svg>Local only</span>
+      <button id="help"><svg aria-hidden="true"><use href="#book"/></svg>Guide</button>
+      <button id="export" disabled><svg aria-hidden="true"><use href="#save"/></svg>Export JSON</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Compare download paths</h1>
+      <div class="samples" role="group" aria-label="Examples">
+        <span>Examples</span>
+        <button data-demo="single">One match</button>
+        <button data-demo="many">Two matches</button>
+        <button data-demo="none">No matches</button>
+        <button data-demo="merge">Conflict</button>
+        <button data-demo="roots">Roots</button>
+        <button data-demo="custom" hidden>My inputs</button>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to compute paths locally, or run node cli.js from the project folder.</noscript>
+    <div class="workspace">
+      <section class="inputs" aria-label="Input editors">
+        <div class="bar">
+          <label for="steps"><svg aria-hidden="true"><use href="#code"/></svg>Workflow steps</label>
+          <button id="open-steps" title="Open a YAML snippet"><svg aria-hidden="true"><use href="#open"/></svg>Open</button>
+          <input type="file" id="load-steps" accept=".yml,.yaml,.txt" hidden>
+        </div>
+        <div class="editor">
+          <pre id="steps-code" aria-hidden="true"></pre>
+          <textarea id="steps" spellcheck="false" wrap="off" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="Paste your upload and download steps"></textarea>
+        </div>
+        <div class="bar">
+          <label for="files"><svg aria-hidden="true"><use href="#list"/></svg>File list</label>
+          <button id="open-files" title="Open a plain-text list"><svg aria-hidden="true"><use href="#open"/></svg>Open</button>
+          <input type="file" id="load-files" accept=".txt,.list" hidden>
+        </div>
+        <div class="editor small">
+          <pre id="files-code" aria-hidden="true"></pre>
+          <textarea id="files" spellcheck="false" wrap="off" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="One workspace-relative file per line"></textarea>
+        </div>
+        <div class="foot" id="inventory">One relative file per line</div>
+      </section>
+      <section class="output" aria-label="Comparison">
+        <div class="controls">
+          <label>Trial version<select id="ref" aria-label="Trial version"></select></label>
+          <label>Selector<select id="mode">
+            <option value="">From YAML</option>
+            <option value="all">All artifacts</option>
+            <option value="pattern">Pattern</option>
+            <option value="name">Name</option>
+          </select></label>
+          <label id="value-label" hidden>Match<input id="value" spellcheck="false" placeholder="kit-*" autocomplete="off"></label>
+          <label>Merge multiple<select id="merge">
+            <option value="">From YAML</option>
+            <option value="false">Off</option>
+            <option value="true">On</option>
+          </select></label>
+        </div>
+        <div id="error" role="alert" hidden></div>
+        <div id="result">
+          <div class="pair">
+            <section id="current" class="side" aria-label="YAML download"></section>
+            <section id="trial" class="side" aria-label="Trial download"></section>
+          </div>
+          <div id="diff" aria-live="polite"></div>
+          <details id="trace">
+            <summary><svg aria-hidden="true"><use href="#box"/></svg>Upload roots &amp; archive contents</summary>
+            <div id="archives"></div>
+          </details>
+        </div>
+        <div class="check">
+          <label for="expect"><svg aria-hidden="true"><use href="#search"/></svg>Check a path</label>
+          <input id="expect" placeholder="Click a file or type out/bin/compass" spellcheck="false" autocomplete="off">
+        </div>
+        <div id="checks" role="status"></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <button id="dismiss" aria-label="Close guide"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <h2 id="guide-title">Run a preview</h2>
+    <ol>
+      <li>Paste a list of <code>actions/upload-artifact</code> steps followed by one <code>actions/download-artifact</code> step. The <code>steps:</code> wrapper is optional. Resolve expressions yourself and leave out secrets, jobs and scripts.</li>
+      <li>List files as they would exist at upload time. Use one relative path per line with <code>/</code>. Only the text you supply is read.</li>
+      <li>The left tree follows your YAML. Change the trial version, selector or merge setting above the right tree. Trial selectors replace both <code>name</code> and <code>pattern</code>.</li>
+      <li>Click a file in either tree or type a downstream path to see its source. Expand archive contents to check omissions. Export JSON includes filenames and configuration details. Review it before sharing.</li>
+    </ol>
+    <p>This preview models extracted ZIPs in an empty, case-sensitive Linux workspace. Use simple paths, <code>*</code>, <code>?</code>, upload <code>**</code> segments and ordered <code>!</code> exclusions. Use <code>|</code> for multiple paths. Quote leading wildcards.</p>
+    <p>Major refs use pinned snapshots. See README for the exact versions and limits. The page runs locally without a server, network calls or saved sessions.</p>
+  </dialog>
+</body>
+</html>

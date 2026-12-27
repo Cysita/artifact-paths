@@ -1,0 +1,219 @@
+:root {
+  --ink: #192138;
+  --muted: #59657c;
+  --rule: #dce1ea;
+  --accent: #5544c8;
+  --tint: #f3f1ff;
+  --danger: #ab3147;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: #f7f8fb;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, pre { margin: 0 }
+[hidden] { display: none !important }
+.symbols { position: absolute; width: 0; height: 0 }
+svg {
+  flex: none; width: 17px; height: 17px; stroke: currentColor; fill: none;
+  stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+}
+button, select, input, textarea { color: inherit; font: inherit }
+button, select, summary { cursor: pointer }
+button {
+  display: inline-flex; gap: 7px; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600; border: 0; border-radius: 7px;
+  padding: 8px 12px; background: transparent; white-space: nowrap;
+}
+button:hover { background: #ebedf5 }
+button:disabled { opacity: .55; cursor: not-allowed }
+:focus-visible { outline: 3px solid #8e81ec; outline-offset: 2px }
+code, .mono { font-family: var(--mono); overflow-wrap: anywhere }
+.wrap { width: min(92%, 1360px); margin-inline: auto }
+header { background: white; border-bottom: 1px solid var(--rule) }
+.nav, .brand, .privacy, .intro, .samples, .bar, .bar label, summary, .check, .check label {
+  display: flex; align-items: center;
+}
+.nav { min-height: 68px; gap: 14px }
+.brand { font: bold 21px var(--mono); letter-spacing: -.9px; gap: 11px }
+.brand svg { width: 29px; height: 29px; color: var(--accent); stroke-width: 2.25 }
+.service { font-size: 14px; color: var(--muted); border-left: 1px solid var(--rule); padding-left: 16px }
+.privacy { margin-left: auto; gap: 6px; font-size: 13px; color: #426458 }
+.privacy svg { color: #21845e }
+#export { background: var(--ink); color: white; padding-inline: 15px }
+#export:enabled:hover { background: #354262 }
+.intro { justify-content: space-between; margin: 27px 0 23px; flex-wrap: wrap; gap: 14px }
+h1 { font-size: clamp(26px, 2.1vw, 32px); line-height: 1.25; letter-spacing: -.9px }
+.samples { flex-wrap: wrap; gap: 2px; font-size: 13px; color: var(--muted) }
+.samples span { margin-right: 8px }
+.samples button { padding: 7px 11px; border: 1px solid transparent }
+.samples button[aria-pressed=true] { border-color: #cec8f6; background: #eceaff; color: #4939af }
+.workspace {
+  display: grid; grid-template-columns: minmax(395px, 34%) minmax(0, 1fr);
+  gap: 28px; align-items: start; padding-bottom: 44px;
+}
+.inputs {
+  border-radius: 12px; overflow: hidden; color: #f1f3fc; background: #171e30;
+  box-shadow: 0 5px 15px #0f173110;
+}
+.bar { justify-content: space-between; background: #222a40; height: 47px; padding: 0 10px 0 19px }
+.bar label { gap: 10px; font-weight: 600; font-size: 14px }
+.bar label svg { color: #b2a8ff; stroke-width: 2 }
+.bar button { color: #ced4ea; font-weight: 500 }
+.bar button:hover { background: #353e56 }
+.editor { position: relative; height: 322px }
+.editor.small { height: 131px }
+.editor textarea, .editor pre {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  font: 13.5px/22px var(--mono); tab-size: 2; white-space: pre; letter-spacing: 0;
+  overflow: auto; color: #edf2fb; padding: 15px 16px; border: none; background: none;
+  scroll-behavior: auto; scrollbar-color: #4d566f transparent; font-variant-ligatures: none;
+}
+.editor textarea { padding-left: 47px; resize: none; caret-color: white }
+.editor textarea::placeholder { color: #929cb8 }
+.editor textarea:focus { outline: none; box-shadow: inset 0 0 0 2px #a296ff }
+.editor pre { pointer-events: none; visibility: hidden; color: #e8ebfa }
+.editor pre i { display: inline-block; color: #828eaf; width: 31px; font-style: normal; font-size: 12px }
+.editor pre b { color: #b9afff; font-weight: 400 }
+.editor pre em { color: #92dfd1; font-style: normal }
+.editor.ready pre { visibility: visible; scrollbar-color: transparent transparent }
+.editor.ready textarea { color: transparent }
+.editor.ready textarea::selection { color: transparent; background: #7487d764 }
+.foot { padding: 11px 18px; border-top: 1px solid #30394f; color: #b5bfd8; font: 12px/1.5 var(--mono) }
+.controls { display: flex; gap: 14px; margin-bottom: 17px }
+.controls label { min-width: 0; flex: 1; color: #505c72; font-weight: 600; font-size: 13px }
+input, select {
+  width: 100%; min-width: 0; border: 1px solid #cdd3df; border-radius: 7px; background: white;
+  color: var(--ink); font-size: 14px; font-weight: 500; height: 38px; padding: 0 10px;
+}
+.controls select, .controls input { display: block; margin-top: 5px }
+.controls input, .check input { font: 13px var(--mono) }
+.output, .side { min-width: 0 }
+.pair, #diff, details {
+  border-radius: 11px; border: 1px solid var(--rule); overflow: hidden; background: white;
+}
+.pair { display: grid; grid-template-columns: 1fr 1fr }
+.side { display: flex; flex-direction: column; overflow-wrap: anywhere }
+#trial { border-left: 1px solid var(--rule) }
+.meta { padding: 15px 19px 12px; border-bottom: 1px solid var(--rule); background: #f9fafd }
+#trial .meta { background: var(--tint) }
+.meta h2 { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; font-size: 14px; font-weight: 600 }
+.meta h2 code { font-size: 16px; color: var(--ink) }
+#trial h2, #trial h2 code { color: var(--accent) }
+.meta small { margin-left: auto; font-weight: 500; font-size: 12px; color: var(--muted) }
+.meta p { margin-top: 4px; color: var(--muted); font: 12.5px/1.5 var(--mono) }
+.tree {
+  padding: 15px 19px; min-height: 169px; max-height: 366px;
+  overflow: auto; font: 14px/27px var(--mono); flex: 1;
+}
+.tree-row { display: flex; align-items: center; white-space: pre; min-width: max-content }
+button.tree-row { font: inherit; padding: 0; justify-content: flex-start; gap: 0; border-radius: 4px }
+button.tree-row:hover, button.tree-row[aria-pressed=true] { background: var(--tint); color: var(--accent) }
+.tree-row svg { margin-right: 7px; color: #778299 }
+.tree-row.directory { font-weight: 600 }
+.tree-row.directory svg { color: #536baf; fill: #dae4ff }
+#trial .directory svg { fill: #e0dcff; color: #6657cc }
+.tree-row .limb { font-weight: 400; color: #9faac1; margin-right: 2px }
+.tree-row.risk, .warning { color: var(--danger) }
+.tree-row.risk svg { color: var(--danger) }
+.tree-row .flag { margin-left: 8px; font: 600 12px/1.6 "Segoe UI", sans-serif }
+.empty { color: var(--muted); padding-top: 16px; font: 14px/1.5 "Segoe UI", sans-serif }
+.reason { border-top: 1px solid #e8ebf2; padding: 12px 19px; font-size: 13px; line-height: 1.5; color: #515d72 }
+.reason p + p { margin-top: 6px }
+.alert, #error {
+  padding: 12px 18px; font-size: 13px; color: #972b3f; background: #fff3f4; overflow-wrap: anywhere;
+}
+#error { border-radius: 9px; border: 1px solid #f9d5dc }
+.alert + .alert { border-top: 1px solid #f9d5dc }
+.alert code { display: block; margin-top: 4px; font-size: 12px }
+#diff, details { margin-top: 15px }
+#diff { padding: 14px 19px; max-height: 255px; overflow: auto }
+#diff h3, summary, .check label { font-size: 14px; font-weight: 600; letter-spacing: -.1px }
+#diff h3 { display: flex; gap: 7px; align-items: center }
+#diff h3 svg { color: var(--accent); stroke-width: 2.1 }
+.delta {
+  display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
+  align-items: center; gap: 10px; font: 13px/1.5 var(--mono); margin-top: 9px;
+}
+.delta span { overflow-wrap: anywhere }
+.delta svg { justify-self: center; color: #7b85a0 }
+.delta .added { color: #086752; background: #d9f8eb }
+.delta .removed { color: #9c392a; background: #ffe5df }
+.delta .sub { color: var(--muted); font-style: italic; font-size: 12px }
+.delta mark { padding: 2px 0; border-radius: 3px }
+details { max-height: 400px; overflow: auto }
+summary { padding: 13px 19px; gap: 9px; list-style: none }
+summary::-webkit-details-marker { display: none }
+summary svg { color: #64718d }
+summary::after {
+  content: ""; margin: 0 2px 3px auto; width: 7px; height: 7px;
+  border: solid #68728a; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+}
+details[open] summary::after { transform: rotate(225deg); margin-bottom: -4px }
+#archives section { padding: 12px 19px; border-top: 1px solid var(--rule); font-size: 13px; overflow-wrap: anywhere }
+#archives p, #checks p { color: var(--muted); margin-top: 5px }
+#archives code { display: block; margin-top: 4px }
+.check { gap: 14px; margin-top: 15px }
+.check label { flex: none; gap: 8px }
+.check svg { color: #626d86 }
+#checks { overflow-wrap: anywhere; font-size: 13px; margin-top: 7px }
+#checks p.found { color: #14634b }
+#checks p.missing, #checks p.unsafe, #checks p.blocked { color: var(--danger) }
+dialog { width: min(94%, 560px); border: 0; border-radius: 12px; padding: 26px; color: var(--ink) }
+dialog::backdrop { background: #12193366 }
+dialog button { float: right }
+dialog li, dialog p { margin-top: 11px; color: #4c576c; overflow-wrap: anywhere }
+dialog ol { padding-left: 21px }
+dialog code { font-size: .9em; color: var(--accent) }
+@media (max-width: 1120px) {
+  .workspace { grid-template-columns: minmax(360px, 37%) minmax(0, 1fr); gap: 18px }
+  .editor pre, .editor textarea { font-size: 12.6px }
+  .meta, .reason, .tree, #diff { padding-inline: 13px }
+  .controls { flex-wrap: wrap; gap: 10px }
+  .controls label { min-width: 120px }
+  .delta { font-size: 12.5px; gap: 4px }
+}
+@media (max-width: 920px) {
+  .wrap { width: min(94%, 760px) }
+  .workspace { display: flex; flex-direction: column-reverse }
+  .inputs, .output { width: 100% }
+  .intro { margin-block: 20px 16px }
+  .service { display: none }
+  .editor pre, .editor textarea { font-size: 13.5px }
+}
+@media (max-width: 600px) {
+  .nav { min-height: 58px; gap: 4px }
+  .brand { font-size: 17px; gap: 6px; margin-right: auto }
+  .brand svg { width: 22px }
+  .privacy, .nav button svg, .samples span { display: none }
+  .nav button, #export { font-size: 12px; padding: 7px }
+  h1 { font-size: 24px }
+  .samples { gap: 0 }
+  .samples button { padding: 6px 5px; font-size: 12px }
+  .controls { gap: 7px; margin-bottom: 12px }
+  .controls label { min-width: 92px; font-size: 12px }
+  .controls:has(#value-label:not([hidden])) label { flex-basis: 46% }
+  .controls select, .controls input { font-size: 13px; padding-inline: 5px }
+  .meta h2 { gap: 5px; font-size: 12px }
+  .meta h2 code { font-size: 14px }
+  .meta small { margin: 0; width: 100% }
+  .meta p { font-size: 11.5px }
+  .meta, .tree, .reason, .alert, #diff, summary { padding: 10px }
+  .tree { min-height: 147px; font-size: 12px; line-height: 24px }
+  .tree-row svg { width: 14px; margin-right: 4px }
+  .tree-row .limb { letter-spacing: -2.6px }
+  .reason { font-size: 12px }
+  .delta { grid-template-columns: 16px minmax(0, 1fr); gap: 2px 5px }
+  .delta span:first-child { grid-column: 1 / -1 }
+  .delta + .delta { border-top: 1px solid var(--rule); padding-top: 7px }
+  .alert code { overflow-wrap: anywhere; font-size: 11px }
+  .check { flex-wrap: wrap; gap: 8px }
+  .editor textarea, .editor pre { font-size: 12.5px; padding-right: 6px }
+  .editor pre { padding-left: 8px }
+  .editor pre i { width: 23px }
+  .editor textarea { padding-left: 31px }
+}
+@media (forced-colors: active) {
+  .editor.ready pre { visibility: hidden }
+  .editor.ready textarea { color: CanvasText }
+}
